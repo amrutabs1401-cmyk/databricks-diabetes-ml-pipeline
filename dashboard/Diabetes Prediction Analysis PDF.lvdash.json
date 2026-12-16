@@ -1,0 +1,490 @@
+{
+  "datasets": [
+    {
+      "name": "diabetes_predictions",
+      "displayName": "Diabetes Predictions",
+      "config": {
+        "source": "workspace.default.diabetes_prediction",
+        "measures": [
+          {
+            "name": "Total Patients",
+            "expr": "COUNT(`PatientID`)"
+          },
+          {
+            "name": "Diabetic Patients",
+            "expr": "COUNT(`PatientID`) FILTER (WHERE `Prediction` = 1)"
+          },
+          {
+            "name": "Non-Diabetic Patients",
+            "expr": "COUNT(`PatientID`) FILTER (WHERE `Prediction` = 0)"
+          }
+        ],
+        "version": "1.1",
+        "comment": "Diabetes prediction results per patient with age groups and prediction labels",
+        "dimensions": [
+          {
+            "name": "PatientID",
+            "expr": "PatientID"
+          },
+          {
+            "name": "Age",
+            "expr": "Age"
+          },
+          {
+            "name": "BMI",
+            "expr": "BMI"
+          },
+          {
+            "name": "PlasmaGlucose",
+            "expr": "PlasmaGlucose"
+          },
+          {
+            "name": "PredictionLabel",
+            "expr": "CASE WHEN `Prediction` = 1 THEN 'Diabetic' ELSE 'Non-Diabetic' END"
+          },
+          {
+            "name": "AgeGroup",
+            "expr": "CASE\n  WHEN `Age` < 30 THEN '< 30'\n  WHEN `Age` < 40 THEN '30-39'\n  WHEN `Age` < 50 THEN '40-49'\n  WHEN `Age` < 60 THEN '50-59'\n  ELSE '60+'\nEND"
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "c9f1d96e",
+      "displayName": "Diabetes Prediction Analytics",
+      "layout": [
+        {
+          "widget": {
+            "name": "filter_prediction",
+            "queries": [
+              {
+                "name": "dashboards/01f1f834b3a418908ee31b91d422e4ff/datasets/01f1f83518731fdb9ceabe4db3482b54_PredictionLabel",
+                "query": {
+                  "datasetName": "diabetes_predictions",
+                  "fields": [
+                    {
+                      "name": "PredictionLabel",
+                      "expression": "`PredictionLabel`"
+                    },
+                    {
+                      "name": "PredictionLabel_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Prediction Outcome"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "PredictionLabel",
+                    "queryName": "dashboards/01f1f834b3a418908ee31b91d422e4ff/datasets/01f1f83518731fdb9ceabe4db3482b54_PredictionLabel"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_age_group",
+            "queries": [
+              {
+                "name": "dashboards/01f1f834b3a418908ee31b91d422e4ff/datasets/01f1f83518731fdb9ceabe4db3482b54_AgeGroup",
+                "query": {
+                  "datasetName": "diabetes_predictions",
+                  "fields": [
+                    {
+                      "name": "AgeGroup",
+                      "expression": "`AgeGroup`"
+                    },
+                    {
+                      "name": "AgeGroup_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Age Group"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "AgeGroup",
+                    "queryName": "dashboards/01f1f834b3a418908ee31b91d422e4ff/datasets/01f1f83518731fdb9ceabe4db3482b54_AgeGroup"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 6,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "counter_total_patients",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "diabetes_predictions",
+                  "fields": [
+                    {
+                      "name": "measure(Total Patients)",
+                      "expression": "MEASURE(`Total Patients`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total Patients"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Total Patients)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "counter_diabetic",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "diabetes_predictions",
+                  "fields": [
+                    {
+                      "name": "measure(Diabetic Patients)",
+                      "expression": "MEASURE(`Diabetic Patients`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Predicted Diabetic"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Diabetic Patients)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "counter_non_diabetic",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "diabetes_predictions",
+                  "fields": [
+                    {
+                      "name": "measure(Non-Diabetic Patients)",
+                      "expression": "MEASURE(`Non-Diabetic Patients`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Predicted Non-Diabetic"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Non-Diabetic Patients)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 2,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_prediction_by_age",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "diabetes_predictions",
+                  "fields": [
+                    {
+                      "name": "PredictionLabel",
+                      "expression": "`PredictionLabel`"
+                    },
+                    {
+                      "name": "AgeGroup",
+                      "expression": "`AgeGroup`"
+                    },
+                    {
+                      "name": "measure(Total Patients)",
+                      "expression": "MEASURE(`Total Patients`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Predictions by Age Group",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "AgeGroup",
+                  "displayName": "AgeGroup",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Total Patients)",
+                  "displayName": "Total Patients",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "PredictionLabel",
+                  "displayName": "PredictionLabel",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 5,
+            "width": 8,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "scatter_bmi_glucose",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "diabetes_predictions",
+                  "fields": [
+                    {
+                      "name": "PredictionLabel",
+                      "expression": "`PredictionLabel`"
+                    },
+                    {
+                      "name": "BMI",
+                      "expression": "`BMI`"
+                    },
+                    {
+                      "name": "PlasmaGlucose",
+                      "expression": "`PlasmaGlucose`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "BMI vs Plasma Glucose"
+              },
+              "version": 3,
+              "mark": {
+                "opacity": 0.6
+              },
+              "widgetType": "scatter",
+              "encodings": {
+                "x": {
+                  "fieldName": "BMI",
+                  "displayName": "BMI",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "PlasmaGlucose",
+                  "displayName": "Plasma Glucose",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "PredictionLabel",
+                  "displayName": "Prediction",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 12,
+            "width": 12,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "donut_prediction_distribution",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "diabetes_predictions",
+                  "fields": [
+                    {
+                      "name": "predictionLabel",
+                      "expression": "`PredictionLabel`"
+                    },
+                    {
+                      "name": "patientCount",
+                      "expression": "MEASURE(`Total Patients`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Prediction Distribution"
+              },
+              "jsonSpec": {
+                "spec": "{\"$schema\":\"https://vega.github.io/schema/vega-lite/v6.json\",\"data\":{\"name\":\"databricks_query\"},\"width\":\"container\",\"height\":\"container\",\"config\":{\"autosize\":{\"type\":\"fit\",\"contains\":\"padding\"}},\"mark\":{\"type\":\"arc\",\"innerRadius\":60},\"encoding\":{\"theta\":{\"field\":\"patientCount\",\"type\":\"quantitative\"},\"color\":{\"field\":\"predictionLabel\",\"type\":\"nominal\",\"scale\":{\"domain\":[\"Diabetic\",\"Non-Diabetic\"],\"range\":[\"#C85070\",\"#2375A8\"]},\"legend\":{\"title\":\"Prediction\"}},\"tooltip\":[{\"field\":\"predictionLabel\",\"type\":\"nominal\"},{\"field\":\"patientCount\",\"type\":\"quantitative\"}]}}",
+                "type": "vega-lite"
+              },
+              "version": 1,
+              "widgetType": "custom-vega-viz",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "predictionLabel"
+                  },
+                  {
+                    "fieldName": "patientCount"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 5,
+            "width": 4,
+            "height": 7
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
