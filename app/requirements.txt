@@ -1,0 +1,7 @@
+-c constraints.txt
+streamlit~=1.66.1
+pandas~=2.3.3
+numpy
+joblib
+scikit-learn==1.6.1
+databricks-sdk
